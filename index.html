@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine? 💘</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffe8f1);
+      font-family: 'Poppins', system-ui, -apple-system, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 32px 32px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(255, 77, 109, 0.25);
+      max-width: 420px;
+      width: 92%;
+      text-align: center;
+      position: relative;
+    }
+
+    .sticker {
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      background: #ff4d6d;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      transform: rotate(10deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin: 10px 0 12px;
+      font-size: 28px;
+    }
+
+    p.subtitle {
+      color: #666;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+      color: white;
+    }
+
+    #noBtn {
+      background: #f2f2f2;
+      color: #777;
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 14px 28px rgba(255, 77, 109, 0.35);
+    }
+
+    #noBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    #message {
+      margin-top: 22px;
+      min-height: 28px;
+      font-size: 16px;
+      color: #444;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.8;
+      animation: floatUp 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 0.9; }
+      to { transform: translateY(-110vh) translateX(40px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p class="subtitle">iloveyousomuchhhh✨</p>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+    <p id="message"></p>
+  </div>
+
+  <script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const message = document.getElementById("message");
+
+  let yesScale = 1;
+  let noScale = 1;
+  let noOpacity = 1;
+  let noClicks = 0;
+
+  const lines = [
+    "luh",
+    "luh sige",
+    "bad man yan👀",
+    "dili pwede",
+    "sigeeeeee judddddd bad lagi na..."
+  ];
+
+  noBtn.onclick = () => {
+  noClicks++;
+
+  // YES grows fast and moves center
+  yesScale += 0.5;
+  yesBtn.style.position = "fixed";
+  yesBtn.style.left = "50%";
+  yesBtn.style.top = "50%";
+  yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+  yesBtn.style.zIndex = "9999";
+
+  // NO shrinks & fades
+  noScale = Math.max(0.1, noScale - 0.25);
+  noOpacity = Math.max(0.1, noOpacity - 0.25);
+
+  // Move NO to a random spot on screen
+  const randX = Math.random() * 80; // % of viewport width
+  const randY = Math.random() * 80; // % of viewport height
+  noBtn.style.position = "fixed";
+  noBtn.style.left = randX + "vw";
+  noBtn.style.top = randY + "vh";
+
+  noBtn.style.transform = `scale(${noScale})`;
+  noBtn.style.opacity = noOpacity;
+
+  message.innerHTML = lines[Math.floor(Math.random() * lines.length)];
+
+  if (noClicks >= 3) {
+    noBtn.disabled = true;
+    noBtn.style.cursor = "not-allowed";
+    message.innerHTML = "okay last muna yan 😭";
+  }
+};
+
+  yesBtn.onclick = () => {
+    message.innerHTML = "yieeeeeee happy valentines po babyy 💖";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    burstHearts();
+  };
+
+  function spawnHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }
+
+  function burstHearts() {
+    for (let i = 0; i < 20; i++) {
+      setTimeout(spawnHeart, i * 100);
+    }
+  }
+
+  setInterval(spawnHeart, 700);
+</script>
+</body>
+</html>
